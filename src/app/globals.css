@@ -18,3 +18,31 @@
   box-shadow: 842px 1150px #FFF, 1774px 1656px #FFF, 1395px 1878px #FFF, 1433px 1055px #FFF, 678px 1329px #FFF, 730px 970px #FFF, 600px 63px #FFF, 780px 1884px #FFF, 94px 852px #FFF, 1756px 84px #FFF, 1209px 1659px #FFF, 1628px 812px #FFF, 1886px 1235px #FFF, 1036px 1956px #FFF, 512px 227px #FFF, 776px 1009px #FFF, 1058px 934px #FFF, 1124px 1699px #FFF, 1963px 1977px #FFF, 1873px 579px #FFF, 301px 1576px #FFF, 1232px 1402px #FFF, 1025px 418px #FFF, 901px 1962px #FFF, 479px 1305px #FFF, 501px 1073px #FFF, 722px 276px #FFF, 916px 1185px #FFF, 851px 1105px #FFF, 592px 154px #FFF, 21px 1507px #FFF, 1505px 1259px #FFF, 1325px 18px #FFF, 375px 1300px #FFF, 1759px 1825px #FFF, 1319px 1204px #FFF, 1280px 651px #FFF, 1897px 1756px #FFF, 473px 1646px #FFF, 1947px 1267px #FFF, 42px 826px #FFF, 1619px 1597px #FFF, 954px 441px #FFF, 822px 1312px #FFF, 1932px 1312px #FFF, 1911px 1346px #FFF, 1164px 1095px #FFF, 1514px 1189px #FFF, 869px 963px #FFF, 901px 926px #FFF;
   opacity: 0.5;
 }
+
+/* Star Fusion Lock Animation */
+/* data-locked属性がついた要素（Star）に対するスタイル */
+[data-locked="true"] {
+  /* 座標操作はJS側に譲る */
+  
+  /* 視覚的な強調（光彩）と重なり順だけCSSで管理 */
+  box-shadow: 0 0 40px rgba(255, 255, 255, 0.4);
+  z-index: 10;
+  
+  /* 影だけアニメーションさせる */
+  transition: box-shadow 0.2s ease;
+}
+
+/* 拡大時に少し明るくするなどの演出を追加しても良い */
+[data-locked="true"]::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  animation: pulse-ring 1s cubic-bezier(0.2, 0, 0, 1) infinite;
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.9); opacity: 1; }
+  100% { transform: scale(1.4); opacity: 0; }
+}

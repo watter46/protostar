@@ -1,3 +1,9 @@
+export const BASE_STAR_SIZE = 60;
+
+export function calculateStarSize(mass: number): number {
+  return BASE_STAR_SIZE * Math.sqrt(mass);
+}
+
 export function getStarColor(text: string): string {
   let hash = 0;
   for (let i = 0; i < text.length; i++) {

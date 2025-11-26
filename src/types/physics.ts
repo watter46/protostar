@@ -18,3 +18,17 @@ export interface PhysicsBody {
   isDragging: boolean;
   element: HTMLElement | null;
 }
+
+export interface FusionEvent {
+  starId1: string;
+  starId2: string;
+  newX: number;
+  newY: number;
+  newRadius: number;
+  newMass: number;
+}
+
+export interface PhysicsHookOptions {
+  onFusion?: (event: FusionEvent) => void;
+  onTargetLock?: (targetId: string | null) => void;
+}
